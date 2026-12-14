@@ -104,7 +104,20 @@ nav.links {
   font-weight: 600;
 }
 
-.banner {
+/* The game page is wider for its pictures; text keeps a comfortable line length. */
+main.game {
+  max-width: 960px;
+}
+
+main.game > p,
+main.game > ul,
+main.game > .status,
+main.game > .play {
+  max-width: 680px;
+}
+
+.banner,
+.hero {
   display: block;
   width: 100%;
   height: auto;
@@ -153,6 +166,27 @@ h3.act span {
   border-radius: 6px;
 }
 
+.shots a {
+  display: block;
+  cursor: zoom-in;
+  border-radius: 6px;
+}
+
+.shots a:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.hint,
+.no-shots {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.no-shots {
+  margin-top: 4px;
+}
+
 .shots figcaption {
   color: var(--muted);
   font-size: 0.85rem;
@@ -163,6 +197,37 @@ h3.act span {
   .shots {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+/* Home page: one card per game. */
+.game-card {
+  background: var(--box);
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 28px 0;
+}
+
+.game-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.game-card-text {
+  padding: 4px 20px 12px;
+}
+
+.game-card h2 {
+  margin-top: 0.8em;
+}
+
+.game-card h2 a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.game-card .play {
+  margin: 16px 0 8px;
 }
 
 ul.features {
@@ -203,8 +268,96 @@ ul.features li {
   color: #2b2118;
 }
 
-.downloads .play-button {
+.play .play-button {
   margin: 0 12px 10px 0;
+}
+
+/* The second button: the same shape, outlined instead of filled. */
+.play-button.secondary {
+  background: transparent;
+  color: var(--ink);
+  box-shadow: inset 0 0 0 2px var(--gold);
+}
+
+.play-button.secondary:hover,
+.play-button.secondary:focus-visible {
+  background: var(--box);
+  color: var(--ink);
+}
+
+.status p {
+  margin: 0;
+}
+
+.status p + p {
+  margin-top: 6px;
+}
+
+/* The screenshot viewer. */
+#viewer {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: #f3ead9;
+  max-width: 96vw;
+  max-height: 96vh;
+  overflow: visible;
+}
+
+#viewer::backdrop {
+  background: rgba(15, 12, 9, 0.88);
+}
+
+#viewer figure {
+  margin: 0;
+  text-align: center;
+}
+
+#viewer img {
+  display: block;
+  max-width: 96vw;
+  max-height: 84vh;
+  width: auto;
+  height: auto;
+  margin: 0 auto;
+  border-radius: 6px;
+}
+
+#viewer figcaption {
+  margin-top: 8px;
+  font-size: 0.95rem;
+}
+
+#viewer button {
+  position: fixed;
+  border: 0;
+  background: rgba(0, 0, 0, 0.45);
+  color: #fff;
+  font: 700 2rem/1 system-ui, sans-serif;
+  width: 48px;
+  height: 48px;
+  border-radius: 24px;
+  cursor: pointer;
+}
+
+#viewer button:hover,
+#viewer button:focus-visible {
+  background: rgba(0, 0, 0, 0.7);
+}
+
+#viewer .prev {
+  left: 12px;
+  top: calc(50% - 24px);
+}
+
+#viewer .next {
+  right: 12px;
+  top: calc(50% - 24px);
+}
+
+#viewer .close {
+  right: 12px;
+  top: 12px;
 }
 
 .play p {
